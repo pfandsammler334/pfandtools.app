@@ -15,3 +15,7 @@ IT-Schüler aus Deutschland, Full-Stack Developer, Content Creator und Gründer 
 #### 🌐 Connect
 - **Twitch:** [twitch.tv/pfandsammler334](https://twitch.tv/pfandsammler334)
 - **YouTube:** [@pfandi334](https://youtube.com/@pfandi334)
+
+## PS334 Tools downloads
+
+Windows and Android installers are in [downloads/](downloads/README.md). Linux packages are linked there from the latest [GitHub Release](https://github.com/pfandsammler334/pfandtools.app/releases/latest).
