@@ -20,10 +20,10 @@ Außerhalb des Play Stores installiert Android die APK ggf. erst, nachdem
 
 | Paket | main (Git LFS) | Release |
 | --- | --- | --- |
-| `PS334-Tools-1.0.0-amd64.deb` | [Git LFS](./PS334-Tools-1.0.0-amd64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-amd64.deb) |
-| `PS334-Tools-1.0.0-arm64.deb` | [Git LFS](./PS334-Tools-1.0.0-arm64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-arm64.deb) |
-| `PS334-Tools-1.0.0-linux-x64.tar.gz` | [Git LFS](./PS334-Tools-1.0.0-linux-x64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-x64.tar.gz) |
-| `PS334-Tools-1.0.0-linux-arm64.tar.gz` | [Git LFS](./PS334-Tools-1.0.0-linux-arm64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-arm64.tar.gz) |
+| `PS334-Tools-1.0.0-amd64.deb` | [Download](https://media.githubusercontent.com/media/pfandsammler334/pfandtools.app/main/downloads/PS334-Tools-1.0.0-amd64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-amd64.deb) |
+| `PS334-Tools-1.0.0-arm64.deb` | [Download](https://media.githubusercontent.com/media/pfandsammler334/pfandtools.app/main/downloads/PS334-Tools-1.0.0-arm64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-arm64.deb) |
+| `PS334-Tools-1.0.0-linux-x64.tar.gz` | [Download](https://media.githubusercontent.com/media/pfandsammler334/pfandtools.app/main/downloads/PS334-Tools-1.0.0-linux-x64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-x64.tar.gz) |
+| `PS334-Tools-1.0.0-linux-arm64.tar.gz` | [Download](https://media.githubusercontent.com/media/pfandsammler334/pfandtools.app/main/downloads/PS334-Tools-1.0.0-linux-arm64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-arm64.tar.gz) |
 
 Die Linux-Pakete liegen sowohl in diesem Ordner als LFS-Dateien als auch im
 [GitHub Release](https://github.com/pfandsammler334/pfandtools.app/releases/tag/v1.0.0).
