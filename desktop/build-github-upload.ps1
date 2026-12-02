@@ -196,6 +196,11 @@ $readme = $readme.Replace('{{GENERATED}}', (Get-Date -Format 'yyyy-MM-dd HH:mm')
   $readme,
   (New-Object System.Text.UTF8Encoding($false))
 )
+[System.IO.File]::WriteAllText(
+  (Join-Path $ReleaseDir 'SHA256SUMS.txt'),
+  (($checksumLines -join "`n") + "`n"),
+  (New-Object System.Text.UTF8Encoding($false))
+)
 
 $repoSize = (Get-ChildItem $OutDir -Recurse -File | Measure-Object Length -Sum).Sum
 $releaseSize = (Get-ChildItem $ReleaseDir -Recurse -File | Measure-Object Length -Sum).Sum
