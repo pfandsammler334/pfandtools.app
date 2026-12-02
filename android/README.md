@@ -10,6 +10,11 @@ Feedback/contact forms, Discord webhooks, external links, and anything that
 sends data still need an internet connection. External links open in the
 matching Android app or browser.
 
+On startup, the app checks the latest stable GitHub Release (at most once every
+24 hours) and asks before downloading a newer APK. The APK is saved to Downloads;
+the user must open it and approve Android's installer. Updates are never
+downloaded or installed silently.
+
 ## Build
 
 Requires JDK 17, Android SDK Platform 35, Android Build Tools 35.0.0, and

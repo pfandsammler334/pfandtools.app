@@ -98,6 +98,12 @@ Die App enthält alle 19 Tools lokal und funktioniert dafür offline. Feedback,
 Discord-Webhooks und externe Links benötigen Internet. Android 6.0 oder neuer.
 Außerhalb des Play Stores installiert Android die APK ggf. erst, nachdem
 **Unbekannte Apps installieren** für Browser/Dateimanager erlaubt wurde.
+Beim Start prüft sie höchstens einmal täglich auf eine neuere GitHub-Version
+und fragt vor dem Download. Die Installation muss anschließend in Android
+bestätigt werden; sie wird nicht still installiert.
+Beim Start prüft sie höchstens einmal täglich auf eine neuere GitHub-Version
+und fragt vor dem Download. Die Installation muss anschließend in Android
+bestätigt werden; sie wird nicht still installiert.
 
 ## Linux (x64 und arm64)
 

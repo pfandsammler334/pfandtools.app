@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.ViewGroup;
@@ -35,12 +37,16 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private static final String APP_HOST = "appassets.androidplatform.net";
     private static final String APP_BASE = "https://" + APP_HOST;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private WebView webView;
+    private AndroidUpdateChecker updateChecker;
+    private boolean updateCheckScheduled;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        updateChecker = new AndroidUpdateChecker(this);
         webView = new WebView(this);
         webView.setLayoutParams(new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -90,6 +96,12 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 installNativeDownloadHooks(view);
+                if (!updateCheckScheduled) {
+                    updateCheckScheduled = true;
+                    mainHandler.postDelayed(() -> {
+                        if (updateChecker != null) updateChecker.checkForUpdatesAtStartup();
+                    }, 5000);
+                }
             }
 
             @Override
@@ -328,6 +340,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        mainHandler.removeCallbacksAndMessages(null);
+        if (updateChecker != null) {
+            updateChecker.close();
+            updateChecker = null;
+        }
         if (webView != null) {
             webView.removeJavascriptInterface("PS334Android");
             webView.destroy();

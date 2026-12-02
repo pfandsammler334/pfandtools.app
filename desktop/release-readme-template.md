@@ -13,7 +13,8 @@ Offizielle Installationsdateien für Windows, Android und Linux.
 - **Android:** Android 6.0 oder neuer. Die APK wird außerhalb des Play Stores
   verteilt; ggf. muss „Unbekannte Apps installieren“ für den Browser/Dateimanager
   erlaubt werden. Die 19 Tools funktionieren offline; Feedback, Discord-Webhooks
-  und externe Links brauchen Internet.
+  und externe Links brauchen Internet. Beim Start fragt die App nach einer
+  neueren Version; die Installation muss danach in Android bestätigt werden.
 - **Linux:** `.deb` für Debian/Ubuntu oder `.tar.gz` für manuelle Installation.
 
 ## Prüfsummen (SHA256)

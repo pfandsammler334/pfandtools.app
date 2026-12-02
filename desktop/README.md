@@ -267,6 +267,9 @@ Die Android-App bündelt die Website-Tools lokal; sie laufen nach der Installati
 offline. Für Feedback/Kontakt, Discord-Webhooks und externe Links wird Internet benötigt.
 Die Android-Ansicht zentriert die oberen Überschriften und optimiert Touch-Flächen,
 ohne die öffentliche Website zu verändern.
+Beim Start prüft Android höchstens einmal täglich das neueste stabile GitHub-Release
+und fragt, bevor es eine neuere APK herunterlädt. Die Installation bestätigt immer
+der Nutzer über Android; es gibt keine stille Installation.
 
 Voraussetzungen: JDK 17, Android SDK Platform 35, Build Tools 35.0.0 und Gradle
 8.9.
