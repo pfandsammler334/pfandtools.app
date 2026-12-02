@@ -48,6 +48,7 @@ Copy-Item -LiteralPath $installer -Destination $publishedWindows -Force
 $sha256 = (Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash.ToLowerInvariant()
 $windowsSha256 = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
 $linuxRelease = "https://github.com/$repo/releases/download/v$version"
+$mainDownloadBase = "https://media.githubusercontent.com/media/$repo/main/downloads"
 $linuxNames = @(
   "PS334-Tools-$version-amd64.deb",
   "PS334-Tools-$version-arm64.deb",
@@ -67,7 +68,7 @@ if (Test-Path $linuxDir) {
   }
 }
 $linuxRows = foreach ($name in $linuxNames) {
-  "| ``$name`` | [Git LFS](./$name) | [Release]($linuxRelease/$name) |"
+  "| ``$name`` | [Download]($mainDownloadBase/$name) | [Release]($linuxRelease/$name) |"
 }
 $checksumLines = @("$windowsSha256  $windowsName", "$sha256  $apkName")
 $checksumLines += foreach ($file in $linuxFiles) {
