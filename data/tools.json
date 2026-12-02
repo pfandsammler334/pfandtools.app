@@ -1,0 +1,327 @@
+[
+  {
+    "id": "pfandshare",
+    "title": "PfandShare",
+    "icon": "PS",
+    "category": "pfandshare",
+    "desc": "Teile Passwörter, API-Keys und vertrauliche Daten sicher per Einmal-Link. AES-256-GCM, Zero-Knowledge.",
+    "url": "https://pfandshare.pfandsammler334.de",
+    "external": true,
+    "tags": [
+      "secret",
+      "share",
+      "password",
+      "link",
+      "verschlüsselt",
+      "einmal"
+    ],
+    "titleEn": "PfandShare",
+    "descEn": "Share passwords, API keys and confidential data securely via a one-time link. AES-256-GCM, zero-knowledge."
+  },
+  {
+    "id": "password-gen",
+    "title": "Passwort-Generator",
+    "icon": "PW",
+    "category": "alltag",
+    "desc": "Sichere Passwörter mit einstellbarer Länge, Zeichensätzen und Stärkeanzeige.",
+    "url": "tools/password-gen.html",
+    "external": false,
+    "tags": [
+      "password",
+      "passwort",
+      "generator",
+      "sicherheit"
+    ],
+    "titleEn": "Password Generator",
+    "descEn": "Secure passwords with adjustable length, character sets and a strength indicator."
+  },
+  {
+    "id": "qr-gen",
+    "title": "QR-Code-Generator",
+    "icon": "QR",
+    "category": "alltag",
+    "desc": "Erstelle QR-Codes aus Text oder URLs, als PNG downloadbar.",
+    "url": "tools/qr-gen.html",
+    "external": false,
+    "tags": [
+      "qr",
+      "code",
+      "generator"
+    ],
+    "titleEn": "QR Code Generator",
+    "descEn": "Create QR codes from text or URLs, downloadable as PNG."
+  },
+  {
+    "id": "unit-conv",
+    "title": "Einheiten-Rechner",
+    "icon": "U",
+    "category": "alltag",
+    "desc": "Länge, Gewicht, Temperatur, Datenmengen und mehr umrechnen.",
+    "url": "tools/unit-conv.html",
+    "external": false,
+    "tags": [
+      "units",
+      "einheiten",
+      "rechner",
+      "umrechnen"
+    ],
+    "titleEn": "Unit Converter",
+    "descEn": "Convert length, weight, temperature, data sizes and more."
+  },
+  {
+    "id": "color-conv",
+    "title": "Farb-Konverter",
+    "icon": "C",
+    "category": "alltag",
+    "desc": "HEX, RGB, HSL und CMYK live konvertieren mit Vorschau.",
+    "url": "tools/color-conv.html",
+    "external": false,
+    "tags": [
+      "color",
+      "farbe",
+      "hex",
+      "rgb",
+      "hsl"
+    ],
+    "titleEn": "Color Converter",
+    "descEn": "Convert HEX, RGB, RGBA and HSL live with preview."
+  },
+  {
+    "id": "json-format",
+    "title": "JSON Formatter",
+    "icon": "{ }",
+    "category": "dev",
+    "desc": "JSON formatieren, validieren und minifizieren.",
+    "url": "tools/json-format.html",
+    "external": false,
+    "tags": [
+      "json",
+      "format",
+      "validate",
+      "dev"
+    ],
+    "titleEn": "JSON Formatter",
+    "descEn": "Format, validate and minify JSON."
+  },
+  {
+    "id": "base64",
+    "title": "Base64 Encoder/Decoder",
+    "icon": "64",
+    "category": "dev",
+    "desc": "Text und Dateien Base64-kodieren und -dekodieren.",
+    "url": "tools/base64.html",
+    "external": false,
+    "tags": [
+      "base64",
+      "encode",
+      "decode",
+      "dev"
+    ],
+    "titleEn": "Base64 Encoder/Decoder",
+    "descEn": "Encode and decode text and files in Base64."
+  },
+  {
+    "id": "hash-gen",
+    "title": "Hash-Generator",
+    "icon": "#",
+    "category": "dev",
+    "desc": "MD5, SHA-1, SHA-256, SHA-512 Hashes berechnen.",
+    "url": "tools/hash-gen.html",
+    "external": false,
+    "tags": [
+      "hash",
+      "md5",
+      "sha",
+      "crypto"
+    ],
+    "titleEn": "Hash Generator",
+    "descEn": "Calculate MD5, SHA-1, SHA-256 and SHA-512 hashes."
+  },
+  {
+    "id": "uuid-gen",
+    "title": "UUID-Generator",
+    "icon": "ID",
+    "category": "dev",
+    "desc": "UUID v4 (und v1) in beliebiger Menge generieren.",
+    "url": "tools/uuid-gen.html",
+    "external": false,
+    "tags": [
+      "uuid",
+      "generator",
+      "id"
+    ],
+    "titleEn": "UUID Generator",
+    "descEn": "Generate UUID v4 (and v1) in any quantity."
+  },
+  {
+    "id": "timestamp",
+    "title": "Timestamp-Konverter",
+    "icon": "TS",
+    "category": "dev",
+    "desc": "Unix-Timestamp ↔ Datum/Zeit konvertieren (mit Zeitzonen).",
+    "url": "tools/timestamp.html",
+    "external": false,
+    "tags": [
+      "timestamp",
+      "unix",
+      "date",
+      "zeit"
+    ],
+    "titleEn": "Timestamp Converter",
+    "descEn": "Convert Unix timestamps to date/time and back, including time zones."
+  },
+  {
+    "id": "regex",
+    "title": "Regex-Tester",
+    "icon": ".*",
+    "category": "dev",
+    "desc": "Reguläre Ausdrücke testen mit Live-Matches und Gruppen.",
+    "url": "tools/regex.html",
+    "external": false,
+    "tags": [
+      "regex",
+      "regexp",
+      "test"
+    ],
+    "titleEn": "Regex Tester",
+    "descEn": "Test regular expressions with live matches and groups."
+  },
+  {
+    "id": "dice",
+    "title": "Würfel-Simulator",
+    "icon": "D6",
+    "category": "gaming",
+    "desc": "Beliebige Würfel (d4, d6, d20, …) werfen mit Statistik.",
+    "url": "tools/dice.html",
+    "external": false,
+    "tags": [
+      "dice",
+      "würfel",
+      "random",
+      "gaming"
+    ],
+    "titleEn": "Dice Simulator",
+    "descEn": "Roll any dice (d4, d6, d20, ...) with statistics."
+  },
+  {
+    "id": "random",
+    "title": "Zufallszahl-Generator",
+    "icon": "R",
+    "category": "gaming",
+    "desc": "Zufallszahlen in einem Bereich, ohne oder mit Wiederholung.",
+    "url": "tools/random.html",
+    "external": false,
+    "tags": [
+      "random",
+      "zufall",
+      "zahl",
+      "gaming"
+    ],
+    "titleEn": "Random Number Generator",
+    "descEn": "Random numbers within a range, with or without repeats."
+  },
+  {
+    "id": "loot",
+    "title": "Loot-Generator",
+    "icon": "L",
+    "category": "gaming",
+    "desc": "Zufällige Beute-Tabellen für RPGs und Spiele generieren.",
+    "url": "tools/loot.html",
+    "external": false,
+    "tags": [
+      "loot",
+      "rpg",
+      "generator",
+      "gaming"
+    ],
+    "titleEn": "Loot Generator",
+    "descEn": "Generate random loot tables for RPGs and games."
+  },
+  {
+    "id": "discord-timestamp",
+    "title": "Discord Timestamp",
+    "icon": "TS",
+    "category": "discord",
+    "desc": "Discord-Zeitstempel-Strings (<t:...>) generieren.",
+    "url": "tools/discord-timestamp.html",
+    "external": false,
+    "tags": [
+      "discord",
+      "timestamp",
+      "zeit"
+    ],
+    "titleEn": "Discord Timestamp",
+    "descEn": "Generate Discord timestamp strings (<t:...>)."
+  },
+  {
+    "id": "discord-embed",
+    "title": "Discord Embed Builder",
+    "icon": "EM",
+    "category": "discord",
+    "desc": "Discord-Embeds visuell bauen und als JSON/Webhook senden.",
+    "url": "tools/discord-embed.html",
+    "external": false,
+    "tags": [
+      "discord",
+      "embed",
+      "webhook",
+      "builder"
+    ],
+    "titleEn": "Discord Embed Builder",
+    "descEn": "Build Discord embeds visually and send them as JSON or webhook."
+  },
+  {
+    "id": "discord-webhook",
+    "title": "Webhook-Tester",
+    "icon": "WH",
+    "category": "discord",
+    "desc": "Discord-Webhooks testen und formatierte Nachrichten senden.",
+    "url": "tools/discord-webhook.html",
+    "external": false,
+    "tags": [
+      "discord",
+      "webhook",
+      "test"
+    ],
+    "titleEn": "Webhook Tester",
+    "descEn": "Test Discord webhooks and send formatted messages."
+  },
+  {
+    "id": "tournament",
+    "title": "Turnierbaum-Generator",
+    "icon": "TB",
+    "category": "gaming",
+    "desc": "Turnierbrackets für 4–16 Teams erstellen, Sieger eintragen und als PNG exportieren.",
+    "url": "tools/tournament.html",
+    "external": false,
+    "tags": [
+      "turnier",
+      "bracket",
+      "tournament",
+      "gaming",
+      "esport",
+      "baum"
+    ],
+    "titleEn": "Tournament Bracket Generator",
+    "descEn": "Create brackets for 4–16 teams, enter winners and export as PNG."
+  },
+  {
+    "id": "team-gen",
+    "title": "Team-Generator",
+    "icon": "TG",
+    "category": "gaming",
+    "desc": "Teilnehmer zufällig und fair in Teams aufteilen – ideal für Games und Gruppen.",
+    "url": "tools/team-gen.html",
+    "external": false,
+    "tags": [
+      "team",
+      "teams",
+      "zufall",
+      "random",
+      "gaming",
+      "losen"
+    ],
+    "titleEn": "Team Generator",
+    "descEn": "Split participants randomly and fairly into teams – ideal for games and groups."
+  }
+]

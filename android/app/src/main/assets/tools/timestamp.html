@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.timestamp">Timestamp-Konverter – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  input, select { padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); font-family:inherit; }
+  .result { background:var(--bg-elev); padding:14px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.tsTitle">⏱️ Timestamp-Konverter</h1>
+    <p class="section-sub" data-i18n="toolPages.tsSub">Unix-Timestamp ↔ Datum/Zeit (mit Zeitzonen).</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px" data-i18n="toolPages.tsUnixToDate">Unix → Datum</h3>
+      <div class="row">
+        <input type="text" id="ts" placeholder="1700000000" oninput="tsToDate()" />
+        <select id="unit" onchange="tsToDate()">
+          <option value="s" data-i18n="toolPages.tsSeconds">Sekunden</option>
+          <option value="ms" data-i18n="toolPages.tsMilliseconds">Millisekunden</option>
+        </select>
+        <select id="tz" onchange="tsToDate()">
+          <option value="local" data-i18n="toolPages.tsLocal">Lokal</option>
+          <option value="utc">UTC</option>
+        </select>
+      </div>
+      <div class="result" id="dateRes">—</div>
+    </div>
+
+    <div class="card mt-2">
+      <h3 style="margin-bottom:8px" data-i18n="toolPages.tsDateToUnix">Datum → Unix</h3>
+      <div class="row">
+        <input type="datetime-local" id="dt" onchange="dateToTs()" />
+      </div>
+      <div class="result" id="tsRes">—</div>
+    </div>
+
+    <div class="card mt-2">
+      <h3 style="margin-bottom:8px" data-i18n="toolPages.tsNow">Jetzt</h3>
+      <div class="result" id="nowRes">—</div>
+      <button class="btn btn-sm mt-2" onclick="now()" data-i18n="toolPages.tsRefresh">Aktualisieren</button>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function tsToDate() {
+    let v = document.getElementById('ts').value.trim();
+    if (!v) { document.getElementById('dateRes').textContent = '—'; return; }
+    let n = Number(v);
+    if (document.getElementById('unit').value === 's') n *= 1000;
+    const d = new Date(n);
+    if (isNaN(d)) { document.getElementById('dateRes').textContent = tr('toolPages.tsInvalid', 'Ungültig'); return; }
+    const tz = document.getElementById('tz').value;
+    const opts = { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' };
+    if (tz === 'utc') opts.timeZone = 'UTC';
+    document.getElementById('dateRes').textContent = d.toLocaleString(undefined, opts) + (tz==='utc'?' (UTC)':'');
+  }
+  function dateToTs() {
+    const v = document.getElementById('dt').value;
+    if (!v) { document.getElementById('tsRes').textContent = '—'; return; }
+    const d = new Date(v);
+    document.getElementById('tsRes').textContent = tr('toolPages.tsSecondsLabel','Sekunden: ') + Math.floor(d.getTime()/1000) + '\n' + tr('toolPages.tsMillisecondsLabel','Millisekunden: ') + d.getTime();
+  }
+  function now() {
+    const d = new Date();
+    document.getElementById('nowRes').textContent = 'Unix (s): ' + Math.floor(d.getTime()/1000) + '\nUnix (ms): ' + d.getTime() + '\n' + d.toLocaleString();
+  }
+  now(); setInterval(now, 1000);
+</script>
+</body>
+</html>

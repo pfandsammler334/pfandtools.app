@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pfandsammler334.de/sitemap.xml

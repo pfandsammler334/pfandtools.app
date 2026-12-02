@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.discordTs">Discord Timestamp – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  input, select { padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); font-family:inherit; }
+  .out { background:var(--bg-elev); padding:14px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:14px; margin-top:12px; word-break:break-all; }
+  .preview { background:#313338; color:#dcddde; padding:12px; border-radius:8px; margin-top:12px; font-family:'gg sans',sans-serif; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title">💬 Discord Timestamp</h1>
+    <p class="section-sub" data-i18n="toolPages.discordTsSub">Discord-Zeitstempel-Strings (<t:...>) generieren.</p>
+    <div class="card">
+      <div class="row">
+        <input type="datetime-local" id="dt" onchange="run()" />
+        <select id="style" onchange="run()">
+          <option value="t" data-i18n="toolPages.tsTimeShort">Kurze Zeit (t)</option>
+          <option value="T" data-i18n="toolPages.tsTimeLong">Lange Zeit (T)</option>
+          <option value="d" data-i18n="toolPages.tsDateShort">Kurzes Datum (d)</option>
+          <option value="D" data-i18n="toolPages.tsDateLong">Langes Datum (D)</option>
+          <option value="f" selected data-i18n="toolPages.tsDateTime">Datum + Zeit (f)</option>
+          <option value="F" data-i18n="toolPages.tsWeekday">Wochentag + Datum + Zeit (F)</option>
+          <option value="R" data-i18n="toolPages.tsRelative">Relativ (R)</option>
+        </select>
+        <button class="btn btn-sm" onclick="now()" data-i18n="toolPages.now">Jetzt</button>
+      </div>
+      <div class="out" id="out">—</div>
+      <div class="preview" id="preview" data-i18n="toolPages.preview">Vorschau</div>
+      <button class="btn btn-sm mt-2" onclick="copyOut()" data-i18n="toolPages.commonCopy">Kopieren</button>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function run() {
+    const v = document.getElementById('dt').value;
+    if (!v) { document.getElementById('out').textContent = '—'; return; }
+    const ts = Math.floor(new Date(v).getTime()/1000);
+    const style = document.getElementById('style').value;
+    const str = `<t:${ts}:${style}>`;
+    document.getElementById('out').textContent = str;
+    document.getElementById('preview').textContent = tr('toolPages.discordRenders', 'Discord rendert: ') + new Date(v).toLocaleString();
+  }
+  function now() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    const v = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    document.getElementById('dt').value = v;
+    run();
+  }
+  function copyOut(){ navigator.clipboard.writeText(document.getElementById('out').textContent); }
+  now();
+</script>
+</body>
+</html>

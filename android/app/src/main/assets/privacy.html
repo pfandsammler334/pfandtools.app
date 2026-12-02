@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.privacy">Datenschutz – Pfandsammler 334</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="/tools.html" data-i18n="nav.tools">Tools</a>
+      <a href="/about.html" data-i18n="nav.about">Über mich</a>
+    </div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+      <button class="btn btn-ghost btn-sm mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-drawer">
+  <a href="/" data-i18n="nav.home">Home</a>
+  <a href="/tools.html" data-i18n="nav.tools">Tools</a>
+  <a href="/about.html" data-i18n="nav.about">Über mich</a>
+  <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a>
+</div>
+
+<section class="container section legal-page">
+  <h1 class="section-title legal-title" data-i18n="privacy.title">Datenschutz</h1>
+  <p class="section-sub legal-lead" data-i18n="privacy.intro">Der Schutz deiner Daten ist mir wichtig. Hier erfährst du, welche Daten bei der Nutzung dieser Website verarbeitet werden.</p>
+  <div class="card legal-card">
+    <section class="legal-section">
+      <h2 data-i18n="privacy.browserTitle">Nutzung der Tools</h2>
+      <p data-i18n="privacy.browser">Alle Tools laufen vollständig im Browser (clientseitig). Es werden keine Cookies gesetzt und kein Tracking eingesetzt.</p>
+    </section>
+    <section class="legal-section">
+      <h2 data-i18n="privacy.storageTitle">Lokal gespeicherte Einstellungen</h2>
+      <p data-i18n="privacy.storage">Die lokal gespeicherten Werte sind die Einstellungen für Theme (Dark/Light) und Sprache (DE/EN) im LocalStorage deines Browsers.</p>
+    </section>
+    <section class="legal-section">
+      <h2 data-i18n="privacy.contactTitle">Kontaktformular</h2>
+      <p data-i18n-html="privacy.contact">Wenn du mir über das Kontaktformular auf der <a href="/imprint.html#kontakt">Impressum-Seite</a> oder im <a href="/feedback.html">Feedback-Bereich</a> schreibst, werden Name, E-Mail-Adresse, Betreff und Nachricht an den Webserver übertragen und per E-Mail an support@pfandsammler334.de versendet. Die Angaben werden ausschließlich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben. Die Nachricht wird nach Bearbeitung gelöscht. Eine Speicherung in einer Datenbank findet nicht statt.</p>
+    </section>
+    <section class="legal-section">
+      <h2 data-i18n="privacy.feedbackTitle">Feedback &amp; Bug-Meldungen</h2>
+      <p data-i18n-html="privacy.feedback">Im <a href="/feedback.html">Feedback-Bereich</a> kannst du Feedback geben oder Bugs melden. Neben deinen Angaben werden die Art der Meldung, die betroffene Seite und dein Browser (User-Agent) übermittelt, damit ich den Fehler nachvollziehen kann. Diese Daten werden nur per E-Mail an support@pfandsammler334.de gesendet und nicht gespeichert. Die IP-Adresse wird vom Webserver nur technisch bedingt verarbeitet.</p>
+    </section>
+    <section class="legal-section">
+      <h2 data-i18n="privacy.noteTitle">Externe Links</h2>
+      <p class="text-muted" data-i18n="privacy.note">Hinweis: Externe Links (z. B. PfandShare) unterliegen den Datenschutzbestimmungen der jeweiligen Anbieter.</p>
+    </section>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 Pfandsammler 334</span>
+      <span><a href="/feedback.html" data-i18n="nav.feedback">Feedback & Bugs</a> · <a href="/imprint.html" data-i18n="nav.imprint">Impressum</a> · <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function cycleLang() { const cur = window.i18n.lang; window.i18n.load(cur === 'de' ? 'en' : 'de'); }
+  document.addEventListener('langchange', e => { const btn = document.querySelector('.lang-toggle'); if (btn) btn.textContent = e.detail.lang.toUpperCase(); });
+  setTimeout(() => { const btn = document.querySelector('.lang-toggle'); if (btn && window.i18n) btn.textContent = window.i18n.lang.toUpperCase(); }, 100);
+</script>
+</body>
+</html>

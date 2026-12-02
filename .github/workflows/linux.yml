@@ -1,0 +1,44 @@
+name: Linux packages
+
+# Manual helper: builds x64/arm64 AppImages on GitHub's Linux runners.
+# Version tags are handled by .github/workflows/release.yml, which attaches all
+# packages to the GitHub Release. The .deb/.tar.gz files can also be built
+# locally with desktop/build-linux.ps1.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  appimage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install AppImage tools
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
+
+      - name: Build AppImage (x64)
+        run: bash ./desktop/build-appimage.sh
+        env:
+          ARCH: x64
+
+      - name: Build AppImage (arm64)
+        run: bash ./desktop/build-appimage.sh
+        env:
+          ARCH: arm64
+
+      - name: Upload AppImages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ps334-tools-linux-appimage
+          path: dist-linux/*.AppImage
+          if-no-files-found: error

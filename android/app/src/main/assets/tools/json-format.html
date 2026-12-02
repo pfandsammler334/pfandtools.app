@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.json">JSON Formatter – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 900px; margin: 0 auto; }
+  textarea { width:100%; min-height:260px; font-family:'JetBrains Mono',monospace; font-size:13px; padding:14px; border-radius:12px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); resize:vertical; }
+  .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  .status { font-size:13px; padding:8px 12px; border-radius:8px; margin-top:8px; }
+  .status.ok { background: color-mix(in srgb, #34d399 15%, transparent); color:#34d399; }
+  .status.err { background: color-mix(in srgb, #f87171 15%, transparent); color:#f87171; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title">{ } JSON Formatter</h1>
+    <p class="section-sub" data-i18n="toolPages.jsonSub">JSON formatieren, validieren und minifizieren.</p>
+    <textarea id="input" placeholder='{"a":1,"b":[2,3]}'></textarea>
+    <div class="btn-row">
+      <button class="btn" onclick="fmt(2)" data-i18n="toolPages.jsonFormat">Formatieren (2 Spaces)</button>
+      <button class="btn btn-secondary" onclick="fmt(4)">4 Spaces</button>
+      <button class="btn btn-secondary" onclick="minify()" data-i18n="toolPages.jsonMinify">Minifizieren</button>
+      <button class="btn btn-ghost" onclick="copyOut()" data-i18n="toolPages.commonCopy">Kopieren</button>
+      <button class="btn btn-ghost" onclick="clearAll()" data-i18n="toolPages.clear">Leeren</button>
+    </div>
+    <div id="status"></div>
+    <textarea id="output" readonly data-i18n="toolPages.result" placeholder="Ergebnis…"></textarea>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function parse() {
+    const raw = document.getElementById('input').value.trim();
+    if (!raw) return null;
+    return JSON.parse(raw);
+  }
+  function showStatus(ok, msg) {
+    const el = document.getElementById('status');
+    el.className = 'status ' + (ok ? 'ok' : 'err');
+    el.textContent = msg;
+  }
+  function fmt(indent) {
+    try {
+      const o = parse();
+      document.getElementById('output').value = JSON.stringify(o, null, indent);
+      showStatus(true, tr('toolPages.jsonValid', '✓ Gültiges JSON'));
+    } catch (e) { showStatus(false, '✗ ' + e.message); }
+  }
+  function minify() {
+    try {
+      const o = parse();
+      document.getElementById('output').value = JSON.stringify(o);
+      showStatus(true, tr('toolPages.jsonMinified', '✓ Minifiziert'));
+    } catch (e) { showStatus(false, '✗ ' + e.message); }
+  }
+  function copyOut() {
+    navigator.clipboard.writeText(document.getElementById('output').value);
+  }
+  function clearAll() {
+    document.getElementById('input').value = '';
+    document.getElementById('output').value = '';
+    document.getElementById('status').textContent = '';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Build output and generated folders (never commit these)
+dist-linux/
+github-upload/
+release-upload/
+dist/
+android/.gradle/
+android/local.properties
+android/**/build/
+node_modules/
+desktop/__pycache__/
+*.pyc
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.regex">Regex-Tester – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 900px; margin: 0 auto; }
+  input, textarea { width:100%; font-family:'JetBrains Mono',monospace; font-size:13px; padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); }
+  textarea { min-height:140px; resize:vertical; }
+  .flags { display:flex; gap:12px; margin:8px 0; flex-wrap:wrap; }
+  .flags label { display:flex; align-items:center; gap:6px; font-size:13px; }
+  .matches { background:var(--bg-elev); padding:14px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:13px; margin-top:12px; max-height:300px; overflow:auto; }
+  .match { padding:4px 0; border-bottom:1px solid var(--border); }
+  .match .idx { color:var(--primary); font-weight:600; margin-right:8px; }
+  .highlight { background: color-mix(in srgb, var(--primary) 30%, transparent); border-radius:3px; padding:0 2px; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title">.* Regex-Tester</h1>
+    <p class="section-sub" data-i18n="toolPages.regexSub">Reguläre Ausdrücke testen mit Live-Matches und Gruppen.</p>
+    <input id="pattern" placeholder="Pattern, z. B. \d+" oninput="run()" />
+    <div class="flags">
+      <label><input type="checkbox" id="g" checked onchange="run()" /> global (g)</label>
+      <label><input type="checkbox" id="i" onchange="run()" /> ignore case (i)</label>
+      <label><input type="checkbox" id="m" onchange="run()" /> multiline (m)</label>
+      <label><input type="checkbox" id="s" onchange="run()" /> dotAll (s)</label>
+      <label><input type="checkbox" id="u" onchange="run()" /> unicode (u)</label>
+    </div>
+    <textarea id="text" data-i18n="toolPages.regexTestText" placeholder="Testtext…" oninput="run()"></textarea>
+    <div id="status" class="text-muted" style="font-size:13px;margin-top:8px"></div>
+    <div class="matches" id="matches"></div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function flags() {
+    let f = '';
+    if (document.getElementById('g').checked) f += 'g';
+    if (document.getElementById('i').checked) f += 'i';
+    if (document.getElementById('m').checked) f += 'm';
+    if (document.getElementById('s').checked) f += 's';
+    if (document.getElementById('u').checked) f += 'u';
+    return f;
+  }
+  function run() {
+    const pat = document.getElementById('pattern').value;
+    const text = document.getElementById('text').value;
+    const status = document.getElementById('status');
+    const out = document.getElementById('matches');
+    if (!pat) { status.textContent = tr('toolPages.regexEnterPattern', 'Pattern eingeben'); out.innerHTML=''; return; }
+    let re;
+    try { re = new RegExp(pat, flags()); }
+    catch(e){ status.textContent = tr('toolPages.error', 'Fehler: ') + e.message; out.innerHTML=''; return; }
+    const ms = [...text.matchAll(re)];
+    status.textContent = `${ms.length} ${tr('toolPages.matches','Treffer')}`;
+    if (!ms.length) { out.innerHTML = '<span class="text-muted">' + tr('toolPages.noMatches','Keine Treffer') + '</span>'; return; }
+    out.innerHTML = ms.map((m,i) => {
+      let groups = '';
+      if (m.length > 1) groups = ' · Gruppen: ' + m.slice(1).map((g,j)=>`$${j+1}=${g}`).join(', ');
+      return `<div class="match"><span class="idx">#${i+1}</span>${escapeHtml(m[0])}${groups}</div>`;
+    }).join('');
+  }
+  function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  run();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.random">Zufallszahl-Generator – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  .big { font-size:64px; font-weight:800; color:var(--primary); text-align:center; margin:24px 0; font-family:'JetBrains Mono',monospace; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  input { padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); width:120px; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.randomTitle">🎰 Zufallszahl-Generator</h1>
+    <p class="section-sub" data-i18n="toolPages.randomSub">Zufallszahlen in einem Bereich, ohne oder mit Wiederholung.</p>
+    <div class="card">
+      <div class="row">
+        <label>Min</label><input type="number" id="min" value="1" />
+        <label>Max</label><input type="number" id="max" value="100" />
+        <label data-i18n="toolPages.count">Anzahl</label><input type="number" id="n" value="1" min="1" max="1000" />
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="unique" /> <span data-i18n="toolPages.unique">Ohne Wiederholung</span></label>
+        <label><input type="checkbox" id="sort" /> <span data-i18n="toolPages.sort">Sortieren</span></label>
+      </div>
+      <button class="btn btn-lg" style="width:100%" onclick="gen()" data-i18n="toolPages.commonGenerate">Generieren</button>
+      <div class="big" id="big">—</div>
+      <div id="list" style="font-family:'JetBrains Mono',monospace;text-align:center;color:var(--text-muted)"></div>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function gen() {
+    const min = parseInt(document.getElementById('min').value);
+    const max = parseInt(document.getElementById('max').value);
+    const n = parseInt(document.getElementById('n').value);
+    const unique = document.getElementById('unique').checked;
+    const sort = document.getElementById('sort').checked;
+    if (isNaN(min)||isNaN(max)||min>max) return;
+    const range = max - min + 1;
+    let vals = [];
+    if (unique && n > range) { alert('Zu viele für Bereich'); return; }
+    if (unique) {
+      const pool = [];
+      for (let i=min;i<=max;i++) pool.push(i);
+      for (let i=0;i<n;i++){ const idx=Math.floor(Math.random()*pool.length); vals.push(pool.splice(idx,1)[0]); }
+    } else {
+      for (let i=0;i<n;i++) vals.push(min + Math.floor(Math.random()*range));
+    }
+    if (sort) vals.sort((a,b)=>a-b);
+    document.getElementById('big').textContent = vals.length === 1 ? vals[0] : vals.length + ' ' + tr('toolPages.numbers', 'Zahlen');
+    document.getElementById('list').textContent = vals.join(', ');
+  }
+  gen();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+name: Release
+
+# Builds all Linux packages for a version tag and publishes them together with
+# the Windows installer as GitHub Release assets. The app's update check reads
+# /releases/latest, so the tag must look like v1.0.0 or v1.0.1.
+#
+# Windows and Android installers are committed under downloads/. Linux packages
+# are built by Actions; LFS is disabled at checkout to avoid downloading the
+# already-committed Linux copies before building fresh release assets.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Verify tag matches app version
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          APP_VERSION="$(node -p "require('./desktop/package.json').version")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          test -f "downloads/PS334-Tools-${VERSION}-Windows-Setup.exe"
+          test -f "downloads/PS334-Tools-Android-v${VERSION}.apk"
+          if [ "$VERSION" != "$APP_VERSION" ]; then
+            echo "Tag v$VERSION does not match desktop/package.json ($APP_VERSION)." >&2
+            echo "Bump the version, rebuild Windows/Android, and push the matching tag." >&2
+            exit 1
+          fi
+
+  linux:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AppImage tools
+        run: sudo apt-get update && sudo apt-get install -y squashfs-tools
+
+      - name: Build .deb and .tar.gz (x64 + arm64)
+        run: >-
+          python desktop/build-linux.py
+          --app-version "${{ needs.verify.outputs.version }}"
+          --targets deb,tar.gz
+          --arch x64,arm64
+          --out dist-linux
+
+      - name: Build AppImage (x64)
+        run: bash desktop/build-appimage.sh
+        env:
+          ARCH: x64
+          APP_VERSION: ${{ needs.verify.outputs.version }}
+
+      - name: Build AppImage (arm64)
+        run: bash desktop/build-appimage.sh
+        env:
+          ARCH: arm64
+          APP_VERSION: ${{ needs.verify.outputs.version }}
+
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages
+          path: dist-linux/*
+          if-no-files-found: error
+
+  release:
+    needs: [verify, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Download Linux packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: release-assets
+
+      - name: Collect release assets
+        run: |
+          VERSION="${{ needs.verify.outputs.version }}"
+          cp "downloads/PS334-Tools-${VERSION}-Windows-Setup.exe" release-assets/
+          cp "downloads/PS334-Tools-Android-v${VERSION}.apk" release-assets/
+          rm -f release-assets/SHA256SUMS.txt release-assets/README.txt
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          ls -lh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: PS334 Tools ${{ needs.verify.outputs.version }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          files: release-assets/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.hash">Hash-Generator – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 800px; margin: 0 auto; }
+  textarea { width:100%; min-height:120px; font-family:'JetBrains Mono',monospace; font-size:13px; padding:14px; border-radius:12px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); resize:vertical; }
+  .hash-row { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-bottom:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:13px; gap:12px; }
+  .hash-row .label { color:var(--primary); font-weight:600; min-width:80px; }
+  .hash-row .val { word-break:break-all; flex:1; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.hashTitle"># Hash-Generator</h1>
+    <p class="section-sub" data-i18n="toolPages.hashSub">MD5 (nicht kryptografisch), SHA-1, SHA-256, SHA-512 berechnen.</p>
+    <textarea id="input" data-i18n="toolPages.base64Input" placeholder="Text hier eingeben…" oninput="run()"></textarea>
+    <div class="card mt-2" id="out"></div>
+    <p class="text-muted" style="font-size:12px;margin-top:8px" data-i18n="toolPages.hashHint">MD5 wird clientseitig nicht nativ unterstützt – nutze SHA-256+.</p>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  async function sha(alg, text) {
+    const buf = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest(alg, buf);
+    return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  async function run() {
+    const t = document.getElementById('input').value;
+    const algos = ['SHA-1','SHA-256','SHA-384','SHA-512'];
+    const rows = await Promise.all(algos.map(async a => {
+      const h = await sha(a, t);
+      return `<div class="hash-row"><span class="label">${a}</span><span class="val">${h}</span><button class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText('${h}')">${tr('toolPages.commonCopy','Kopieren')}</button></div>`;
+    }));
+    document.getElementById('out').innerHTML = rows.join('');
+  }
+  run();
+</script>
+</body>
+</html>

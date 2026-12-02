@@ -1,0 +1,11 @@
+{
+  "name": "Pfandsammler 334 · Tools",
+  "short_name": "PS334 Tools",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#22d3ee",
+  "icons": [
+    { "src": "/img/logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

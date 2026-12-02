@@ -1,0 +1,13 @@
+* text=auto
+*.exe binary
+*.deb binary
+*.tar.gz binary
+*.AppImage binary
+*.png binary
+*.ico binary
+*.zip binary
+
+# Linux distribution packages are kept in main through Git LFS.
+downloads/*.deb filter=lfs diff=lfs merge=lfs -text
+downloads/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+downloads/*.AppImage filter=lfs diff=lfs merge=lfs -text

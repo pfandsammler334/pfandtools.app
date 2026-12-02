@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.uuid">UUID-Generator – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  .uuid-list { font-family:'JetBrains Mono',monospace; font-size:14px; }
+  .uuid-row { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--border); gap:12px; }
+  .uuid-row span { word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title">🆔 UUID-Generator</h1>
+    <p class="section-sub" data-i18n="toolPages.uuidSub">UUID v4 (kryptografisch zufällig) in beliebiger Menge.</p>
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <label data-i18n="toolPages.count">Anzahl</label>
+        <input type="number" id="n" value="5" min="1" max="100" style="width:80px;padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)" />
+        <label data-i18n="toolPages.format">Format</label>
+        <select id="fmt" style="padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)">
+          <option value="standard" data-i18n="toolPages.uuidStandard">Standard (mit Bindestrichen)</option>
+          <option value="no-dash" data-i18n="toolPages.uuidNoDash">Ohne Bindestriche</option>
+          <option value="upper" data-i18n="toolPages.uuidUpper">GROSSBUCHSTABEN</option>
+          <option value="braces" data-i18n="toolPages.uuidBraces">{ mit Klammern }</option>
+        </select>
+        <button class="btn" onclick="gen()" data-i18n="toolPages.commonGenerate">Generieren</button>
+        <button class="btn btn-secondary" onclick="copyAll()" data-i18n="toolPages.copyAll">Alle kopieren</button>
+      </div>
+    </div>
+    <div class="card mt-2 uuid-list" id="out"></div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function uuidv4() {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    const h = [...b].map(x=>x.toString(16).padStart(2,'0'));
+    return `${h.slice(0,4).join('')}-${h.slice(4,6).join('')}-${h.slice(6,8).join('')}-${h.slice(8,10).join('')}-${h.slice(10,16).join('')}`;
+  }
+  function format(u) {
+    const f = document.getElementById('fmt').value;
+    if (f === 'no-dash') return u.replace(/-/g,'');
+    if (f === 'upper') return u.toUpperCase();
+    if (f === 'braces') return '{' + u + '}';
+    return u;
+  }
+  function gen() {
+    const n = Math.min(100, Math.max(1, parseInt(document.getElementById('n').value)||5));
+    let html = '';
+    for (let i=0;i<n;i++) {
+      const u = format(uuidv4());
+      html += `<div class="uuid-row"><span>${u}</span><button class="btn btn-sm btn-ghost" onclick="navigator.clipboard.writeText('${u}')">${tr('toolPages.commonCopy','Kopieren')}</button></div>`;
+    }
+    document.getElementById('out').innerHTML = html;
+  }
+  function copyAll() {
+    const vals = [...document.querySelectorAll('.uuid-row span')].map(s=>s.textContent).join('\n');
+    navigator.clipboard.writeText(vals);
+  }
+  gen();
+</script>
+</body>
+</html>

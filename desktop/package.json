@@ -1,0 +1,19 @@
+{
+  "name": "ps334-tools-desktop",
+  "productName": "PS334 Tools",
+  "version": "1.0.0",
+  "description": "Pfandsammler 334 Tools - 19 browser tools for gaming, dev, Discord and everyday use, as a desktop app for Windows and Linux.",
+  "author": "Pfandsammler 334",
+  "license": "MIT",
+  "homepage": "https://pfandsammler334.de",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pfandsammler334/pfandtools.app.git"
+  },
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "powershell -ExecutionPolicy Bypass -File ./build.ps1"
+  }
+}

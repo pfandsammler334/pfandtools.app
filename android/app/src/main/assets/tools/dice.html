@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.dice">Würfel-Simulator – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; text-align:center; }
+  .dice { font-size: 96px; margin: 24px 0; transition: transform .3s; display:inline-block; }
+  .dice.roll { animation: roll .5s ease; }
+  @keyframes roll { 0%{transform:rotate(0)} 100%{transform:rotate(720deg)} }
+  .stats { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  .stat { background:var(--bg-elev); padding:10px 16px; border-radius:10px; }
+  .stat .n { font-size:24px; font-weight:700; color:var(--primary); }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.diceTitle">🎲 Würfel-Simulator</h1>
+    <p class="section-sub" data-i18n="toolPages.diceSub">Beliebige Würfel werfen mit Statistik.</p>
+    <div class="card">
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+        <select id="sides" style="padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)">
+          <option value="4">d4</option><option value="6" selected>d6</option><option value="8">d8</option>
+          <option value="10">d10</option><option value="12">d12</option><option value="20">d20</option>
+          <option value="100">d100</option>
+        </select>
+        <input type="number" id="count" value="1" min="1" max="20" style="width:70px;padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)" />
+        <button class="btn btn-lg" onclick="roll()" data-i18n="toolPages.diceRoll">Werfen</button>
+        <button class="btn btn-ghost" onclick="resetStats()">Reset</button>
+      </div>
+      <div class="dice" id="dice">🎲</div>
+      <div style="font-size:32px;font-weight:700;color:var(--primary)" id="result">—</div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="rolls">0</div><div data-i18n="toolPages.diceRolls">Würfe</div></div>
+        <div class="stat"><div class="n" id="sum">0</div><div data-i18n="toolPages.diceSum">Summe</div></div>
+        <div class="stat"><div class="n" id="avg">0</div><div data-i18n="toolPages.diceAvg">Schnitt</div></div>
+        <div class="stat"><div class="n" id="maxv">0</div><div>Max</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  let rolls=0, sum=0, maxv=0;
+  const faces = {4:'tetrahedron',6:'cube',8:'octahedron',10:'pentagonal trapezohedron',12:'dodecahedron',20:'icosahedron',100:'%'};
+  function roll() {
+    const sides = parseInt(document.getElementById('sides').value);
+    const count = parseInt(document.getElementById('count').value);
+    const d = document.getElementById('dice');
+    d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
+    const vals = [];
+    for (let i=0;i<count;i++) vals.push(1+Math.floor(Math.random()*sides));
+    const total = vals.reduce((a,b)=>a+b,0);
+    document.getElementById('result').textContent = vals.join(' + ') + (count>1 ? ` = ${total}` : '');
+    rolls += count; sum += total; maxv = Math.max(maxv, Math.max(...vals));
+    document.getElementById('rolls').textContent = rolls;
+    document.getElementById('sum').textContent = sum;
+    document.getElementById('avg').textContent = rolls ? (sum/rolls).toFixed(2) : 0;
+    document.getElementById('maxv').textContent = maxv;
+  }
+  function resetStats(){ rolls=0;sum=0;maxv=0; document.getElementById('rolls').textContent=0; document.getElementById('sum').textContent=0; document.getElementById('avg').textContent=0; document.getElementById('maxv').textContent=0; }
+</script>
+</body>
+</html>

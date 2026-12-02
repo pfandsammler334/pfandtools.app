@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.loot">Loot-Generator – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  .loot { background:var(--bg-elev); padding:16px; border-radius:10px; margin-top:12px; }
+  .loot-item { padding:6px 0; border-bottom:1px solid var(--border); }
+  .rarity-common { color:#9ca3af; }
+  .rarity-uncommon { color:#34d399; }
+  .rarity-rare { color:#22d3ee; }
+  .rarity-epic { color:#a78bfa; }
+  .rarity-legendary { color:#fbbf24; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title">🎁 Loot-Generator</h1>
+    <p class="section-sub" data-i18n="toolPages.lootSub">Zufällige Beute-Tabellen für RPGs und Spiele.</p>
+    <div class="card">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <label>Tier</label>
+        <select id="tier" style="padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)">
+          <option value="common">Common</option><option value="uncommon" selected>Uncommon</option><option value="rare">Rare</option><option value="epic">Epic</option><option value="legendary">Legendary</option>
+        </select>
+        <label data-i18n="toolPages.count">Anzahl</label>
+        <input type="number" id="n" value="5" min="1" max="20" style="width:70px;padding:8px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elev);color:var(--text)" />
+        <button class="btn" onclick="gen()" data-i18n="toolPages.commonGenerate">Generieren</button>
+      </div>
+      <div class="loot" id="out"></div>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  const ITEMS = {
+    common: ['Rostiges Schwert','Lederhelm','Heiltrank (klein)','Fackel','Seil 10m','Brotlaib','Holzschild'],
+    uncommon: ['Stahlklinge','Kettenrüstung','Heiltrank (mittel)','Wurfnetz','Dietrich-Set','Kompass'],
+    rare: ['Enchanted Bow','Plattenrüstung','Heiltrank (groß)','Ring of Speed','Scroll of Fireball'],
+    epic: ['Shadow Blade','Drachenschuppenrüstung','Elixir of Power','Amulett der Unsterblichkeit'],
+    legendary: ['Excalibur','Aegis des Titans','Trank der ewigen Jugend','Krone des Königs'],
+  };
+  const RARITY = { common:'common', uncommon:'uncommon', rare:'rare', epic:'epic', legendary:'legendary' };
+  function gen() {
+    const tier = document.getElementById('tier').value;
+    const n = parseInt(document.getElementById('n').value);
+    const pool = ITEMS[tier];
+    let html = '';
+    for (let i=0;i<n;i++) {
+      const item = pool[Math.floor(Math.random()*pool.length)];
+      const qty = Math.ceil(Math.random()*3);
+      html += `<div class="loot-item rarity-${RARITY[tier]}">${item} ×${qty}</div>`;
+    }
+    document.getElementById('out').innerHTML = html;
+  }
+  gen();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.feedback">Feedback & Bugs – Pfandsammler 334</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" alt="" />
+<meta name="description" data-i18n-attr="content:metaDesc.feedback" content="Feedback geben, Bug melden oder Kontakt aufnehmen – deine Meldung landet direkt bei mir." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .fb-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 20px; align-items: start; }
+  .fb-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg-elev); margin-bottom: 22px; }
+  .fb-tab { flex: 1; border: 0; background: transparent; color: var(--text-muted); padding: 10px 8px; border-radius: 9px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: color .15s, background .15s; }
+  .fb-tab:hover { color: var(--text); }
+  .fb-tab.active { background: var(--text); color: var(--ink); }
+  [data-theme="light"] .fb-tab.active { background: #0f172a; color: #f8fafc; }
+  .fb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fb-field-label { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-subtle); margin: 0 0 8px; }
+  .rating { display: flex; gap: 6px; align-items: center; }
+  .rating input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .rating label { font-size: 30px; line-height: 1; color: var(--border-strong); cursor: pointer; transition: color .15s, transform .15s; }
+  .rating label:hover { transform: scale(1.12); }
+  .rating label.on, .rating label:hover { color: #fbbf24; }
+  .rating-hint { font-size: 12px; color: var(--text-subtle); margin-left: 8px; }
+  .fb-group[hidden] { display: none !important; }
+  .fb-aside { display: grid; gap: 14px; }
+  .fb-aside .card { padding: 22px; }
+  .fb-aside h3 { font-family: var(--font-display); font-size: 17px; margin: 0 0 8px; letter-spacing: -.02em; }
+  .fb-aside p { color: var(--text-muted); font-size: 13.5px; line-height: 1.65; margin: 0; }
+  .fb-aside a { color: var(--primary); text-decoration: none; }
+  .fb-aside a:hover { text-decoration: underline; }
+  .fb-note { display: flex; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--lime) 24%, transparent); background: color-mix(in srgb, var(--lime) 6%, transparent); }
+  .fb-note .value-num { color: var(--lime-text); }
+  @media (max-width: 780px) {
+    .fb-layout { grid-template-columns: 1fr; }
+    .fb-grid { grid-template-columns: 1fr; }
+    .fb-tabs { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/" data-i18n="nav.home">Home</a><a href="/tools.html" data-i18n="nav.tools">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="container section" style="max-width:1180px">
+  <div class="eyebrow" data-i18n="feedback.eyebrow">KONTAKT / FEEDBACK / BUGS</div>
+  <h1 class="section-title" style="margin-top:10px" data-i18n="feedback.title">Sag mir, was du denkst.</h1>
+  <p class="section-sub" style="max-width:640px" data-i18n="feedback.lead">Feedback, Bug-Meldung oder eine normale Nachricht – alles landet direkt in meinem Postfach. Je mehr Details, desto schneller kann ich helfen.</p>
+
+  <div class="fb-layout" style="margin-top:32px">
+    <div class="card">
+      <div class="fb-tabs" role="tablist" data-i18n-attr="aria-label:feedback.tabsLabel" aria-label="Art der Nachricht">
+        <button class="fb-tab active" type="button" role="tab" aria-selected="true" data-mode="feedback" data-i18n="feedback.tabFeedback">Feedback</button>
+        <button class="fb-tab" type="button" role="tab" aria-selected="false" data-mode="bug" data-i18n="feedback.tabBug">Bug melden</button>
+        <button class="fb-tab" type="button" role="tab" aria-selected="false" data-mode="contact" data-i18n="feedback.tabContact">Kontakt</button>
+      </div>
+
+      <form id="fbForm" class="contact-form" action="/api/feedback.php" method="POST" novalidate>
+        <input class="form-field honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Website" />
+        <input type="hidden" id="fbType" name="type" value="feedback" />
+        <input type="hidden" id="fbPage" name="page" />
+        <input type="hidden" id="fbBrowser" name="browser" />
+
+        <div class="fb-grid">
+          <input class="form-field" type="text" name="name" data-i18n="feedback.name" placeholder="Dein Name" autocomplete="name" required maxlength="120" />
+          <input class="form-field" type="email" name="email" data-i18n="feedback.email" placeholder="E-Mail (für Rückfragen, optional)" autocomplete="email" maxlength="200" />
+        </div>
+
+        <input class="form-field" id="fbSubject" type="text" name="subject" data-i18n="feedback.subjectFeedback" placeholder="Worum geht es?" maxlength="200" />
+
+        <div class="fb-group" data-for="feedback">
+          <span class="fb-field-label" data-i18n="feedback.ratingLabel">Wie gefallen dir die Tools?</span>
+          <div class="rating" id="fbRating" role="group" data-i18n-attr="aria-label:feedback.ratingGroup" aria-label="Bewertung von 1 bis 5 Sternen">
+            <input type="radio" id="r1" name="rating" value="1" /><label for="r1" data-value="1" data-i18n-attr="title:feedback.star1" title="1 Stern">★</label>
+            <input type="radio" id="r2" name="rating" value="2" /><label for="r2" data-value="2" data-i18n-attr="title:feedback.star2" title="2 Sterne">★</label>
+            <input type="radio" id="r3" name="rating" value="3" /><label for="r3" data-value="3" data-i18n-attr="title:feedback.star3" title="3 Sterne">★</label>
+            <input type="radio" id="r4" name="rating" value="4" /><label for="r4" data-value="4" data-i18n-attr="title:feedback.star4" title="4 Sterne">★</label>
+            <input type="radio" id="r5" name="rating" value="5" /><label for="r5" data-value="5" data-i18n-attr="title:feedback.star5" title="5 Sterne">★</label>
+            <span class="rating-hint" id="ratingHint">Optional</span>
+          </div>
+        </div>
+
+        <div class="fb-grid fb-group" data-for="bug" hidden>
+          <select class="form-field" name="priority" aria-label="Priorität">
+            <option value="low" data-i18n="feedback.priorityLow">Priorität: niedrig</option>
+            <option value="medium" selected data-i18n="feedback.priorityMedium">Priorität: mittel</option>
+            <option value="high" data-i18n="feedback.priorityHigh">Priorität: hoch</option>
+          </select>
+          <input class="form-field" type="text" name="actual" data-i18n="feedback.actual" placeholder="Was passiert stattdessen?" maxlength="2000" />
+          <input class="form-field" type="text" name="expected" data-i18n="feedback.expected" placeholder="Was hättest du erwartet?" maxlength="2000" />
+          <input class="form-field" type="text" name="steps" data-i18n="feedback.steps" placeholder="Schritte zum Nachstellen" maxlength="4000" style="grid-column:1/-1" />
+        </div>
+
+        <div class="fb-group" data-for="feedback bug">
+          <input class="form-field" type="text" id="fbPageReadonly" readonly value="" aria-label="Betroffene Seite" />
+        </div>
+
+        <textarea class="form-field" id="fbMessage" name="message" data-i18n="feedback.messageLabel" placeholder="Dein Feedback …" required rows="6" maxlength="10000"></textarea>
+
+        <div><button class="btn" type="submit" id="fbSubmit" data-i18n="feedback.sendFeedback">Feedback senden</button></div>
+      </form>
+
+      <p id="fbStatus" class="form-status" role="status" aria-live="polite"></p>
+      <p class="form-hint" data-i18n-html="feedback.hint">Deine Angaben werden nur verarbeitet, um deine Meldung zu beantworten. Details findest du in der <a href="/privacy.html">Datenschutzerklärung</a>. Du kannst mir auch direkt an <a href="mailto:support@pfandsammler334.de">support@pfandsammler334.de</a> schreiben.</p>
+    </div>
+
+    <aside class="fb-aside">
+      <div class="fb-note">
+        <span class="value-num">01</span>
+        <div><h3 data-i18n="feedback.note1Title">Direkt beim Betreiber</h3><p data-i18n="feedback.note1">Jede Meldung geht per E-Mail an mich – ohne Umweg über ein Ticket-System.</p></div>
+      </div>
+      <div class="fb-note">
+        <span class="value-num">02</span>
+        <div><h3 data-i18n="feedback.note2Title">Bug oder Feedback?</h3><p data-i18n="feedback.note2">Beides ist willkommen. Für Bugs helfen Schritte zum Nachstellen am meisten – am besten mit der betroffenen Seite.</p></div>
+      </div>
+      <div class="fb-note">
+        <span class="value-num">03</span>
+        <div><h3 data-i18n="feedback.note3Title">Lieber live sprechen?</h3><p data-i18n-html="feedback.note3">Komm in den <a href="https://discord.gg/MUBEucC3C2" target="_blank" rel="noopener">Discord</a> und sag direkt Hi.</p></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="feedback.otherTitle">Andere Anliegen?</h3>
+        <p data-i18n-html="feedback.other">Nutz den Reiter <strong>Kontakt</strong> oben oder schreib mir auf der <a href="/imprint.html#kontakt">Impressums-Seite</a>.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 Pfandsammler 334</span>
+      <span><a href="/feedback.html" data-i18n="nav.feedback">Feedback & Bugs</a> · <a href="/imprint.html" data-i18n="nav.imprint">Impressum</a> · <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  (function () {
+    const form = document.getElementById('fbForm');
+    const status = document.getElementById('fbStatus');
+    const submit = document.getElementById('fbSubmit');
+    const typeInput = document.getElementById('fbType');
+    const pageInput = document.getElementById('fbPage');
+    const browserInput = document.getElementById('fbBrowser');
+    const pageReadonly = document.getElementById('fbPageReadonly');
+    const subject = document.getElementById('fbSubject');
+    const message = document.getElementById('fbMessage');
+    const hint = document.getElementById('ratingHint');
+    const starLabels = document.querySelectorAll('#fbRating label');
+    if (!form || !status || !submit) return;
+
+    const tr = (key, fallback) => (window.i18n && window.i18n.t) ? window.i18n.t(key, fallback) : fallback;
+    let currentMode = 'feedback';
+    let ratingValue = 0;
+
+    const MODES = {
+      feedback: { action: '/api/feedback.php', type: 'feedback', label: 'feedback.sendFeedback', subject: 'feedback.subjectFeedback', message: 'feedback.messageFeedback' },
+      bug: { action: '/api/feedback.php', type: 'bug', label: 'feedback.sendBug', subject: 'feedback.subjectBug', message: 'feedback.messageBug' },
+      contact: { action: '/api/contact.php', type: '', label: 'feedback.sendContact', subject: 'feedback.subjectContact', message: 'feedback.messageContact' }
+    };
+
+    function pageLabel() { return tr('feedback.pagePrefix', 'Betroffene Seite: ') + pageInput.value; }
+
+    function paintStars(value) {
+      starLabels.forEach(l => l.classList.toggle('on', +l.dataset.value <= value));
+    }
+
+    function setRating(value) {
+      ratingValue = value;
+      paintStars(value);
+      hint.textContent = value ? value + '/5' : tr('feedback.optional', 'Optional');
+    }
+
+    function prefillPage() {
+      let page = '';
+      try {
+        const params = new URLSearchParams(location.search);
+        page = params.get('page') || '';
+        if (!page && document.referrer && new URL(document.referrer).origin === location.origin) page = document.referrer;
+      } catch (err) { /* referrer war ungültig */ }
+      if (!page) page = location.origin + '/';
+      pageInput.value = page;
+      pageReadonly.value = pageLabel();
+      pageReadonly.setAttribute('aria-label', tr('feedback.pageLabel', 'Betroffene Seite'));
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const cfg = MODES[mode] || MODES.feedback;
+      form.dataset.mode = mode;
+      form.action = cfg.action;
+      typeInput.value = cfg.type;
+      submit.textContent = tr(cfg.label, mode);
+      subject.placeholder = tr(cfg.subject, '');
+      message.placeholder = tr(cfg.message, '');
+      setRating(ratingValue);
+      document.querySelectorAll('.fb-tab').forEach(tab => {
+        const active = tab.dataset.mode === mode;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.fb-group').forEach(group => {
+        group.hidden = (group.dataset.for || '').split(' ').indexOf(mode) === -1;
+      });
+      status.textContent = '';
+      status.className = 'form-status';
+    }
+
+    document.querySelectorAll('.fb-tab').forEach(tab => {
+      tab.addEventListener('click', () => setMode(tab.dataset.mode));
+    });
+
+    document.querySelectorAll('#fbRating input').forEach(input => {
+      input.addEventListener('change', () => setRating(+input.value));
+    });
+    starLabels.forEach(label => {
+      label.addEventListener('click', () => setRating(+label.dataset.value));
+      label.addEventListener('mouseenter', () => paintStars(+label.dataset.value));
+    });
+    document.getElementById('fbRating').addEventListener('mouseleave', () => paintStars(ratingValue));
+
+    window.addEventListener('langchange', () => {
+      setMode(currentMode);
+      pageReadonly.value = pageLabel();
+      pageReadonly.setAttribute('aria-label', tr('feedback.pageLabel', 'Betroffene Seite'));
+    });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      status.textContent = tr('feedback.statusSending', 'Wird gesendet …');
+      status.className = 'form-status';
+      submit.disabled = true;
+      const original = submit.textContent;
+      submit.textContent = tr('feedback.sending', 'Senden …');
+      const savedPage = pageInput.value;
+      const savedBrowser = browserInput.value;
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.lang = (window.i18n && window.i18n.lang) || 'en';
+      if (!payload.email) delete payload.email;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        let result = {};
+        try { result = await res.json(); } catch (err) { /* keine JSON-Antwort */ }
+        if (!res.ok || !result.ok) {
+          status.textContent = result.errors
+            ? Object.values(result.errors).join(' ')
+            : (result.error || tr('feedback.statusError', 'Der Versand hat leider nicht funktioniert.'));
+          status.className = 'form-status err';
+        } else {
+          setMode(currentMode);
+          form.reset();
+          pageInput.value = savedPage;
+          browserInput.value = savedBrowser;
+          pageReadonly.value = pageLabel();
+          setRating(0);
+          status.textContent = result.message || tr('feedback.statusSuccess', 'Danke! Deine Meldung ist angekommen.');
+          status.className = 'form-status ok';
+        }
+      } catch (err) {
+        status.textContent = tr('feedback.statusNetwork', 'Keine Verbindung zum Server.');
+        status.className = 'form-status err';
+      } finally {
+        submit.disabled = false;
+        submit.textContent = original;
+      }
+    });
+
+    browserInput.value = navigator.userAgent || '';
+    prefillPage();
+    const initialMode = new URLSearchParams(location.search).get('mode');
+    setMode(initialMode === 'bug' || initialMode === 'contact' ? initialMode : 'feedback');
+  })();
+</script>
+</body>
+</html>

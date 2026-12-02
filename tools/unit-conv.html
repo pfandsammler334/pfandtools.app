@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.unit">Einheiten-Rechner – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 720px; margin: 0 auto; }
+  select, input { padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); font-family:inherit; width:100%; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:12px 0; }
+  .res { background:var(--bg-elev); padding:16px; border-radius:10px; font-size:20px; font-weight:600; color:var(--primary); text-align:center; margin-top:12px; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.unitTitle">📏 Einheiten-Rechner</h1>
+    <p class="section-sub" data-i18n="toolPages.unitSub">Länge, Gewicht, Temperatur, Datenmengen umrechnen.</p>
+    <div class="card">
+      <select id="cat" onchange="buildUnits()">
+        <option value="length" data-i18n="toolPages.unitLength">Länge</option>
+        <option value="weight" data-i18n="toolPages.unitWeight">Gewicht</option>
+        <option value="temp" data-i18n="toolPages.unitTemp">Temperatur</option>
+        <option value="data" data-i18n="toolPages.unitData">Datenmenge</option>
+        <option value="speed" data-i18n="toolPages.unitSpeed">Geschwindigkeit</option>
+      </select>
+      <div class="row">
+        <div><label style="font-size:12px;color:var(--text-muted)" data-i18n="toolPages.unitFrom">Von</label><select id="from"></select><input id="val" type="number" value="1" oninput="calc()" style="margin-top:6px" /></div>
+        <div><label style="font-size:12px;color:var(--text-muted)" data-i18n="toolPages.unitTo">Nach</label><select id="to" onchange="calc()"></select></div>
+      </div>
+      <div class="res" id="res">—</div>
+    </div>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  const UNITS = {
+    length: { m:1, km:1000, cm:0.01, mm:0.001, mi:1609.344, ft:0.3048, in:0.0254, yd:0.9144 },
+    weight: { kg:1, g:0.001, mg:0.000001, t:1000, lb:0.453592, oz:0.0283495 },
+    data: { B:1, KB:1024, MB:1024**2, GB:1024**3, TB:1024**4, bit:0.125 },
+    speed: { 'm/s':1, 'km/h':0.277778, mph:0.44704, knot:0.514444 },
+  };
+  function buildUnits() {
+    const cat = document.getElementById('cat').value;
+    const from = document.getElementById('from'), to = document.getElementById('to');
+    from.innerHTML = ''; to.innerHTML = '';
+    if (cat === 'temp') {
+      ['Celsius','Fahrenheit','Kelvin'].forEach(u => { from.add(new Option(u,u)); to.add(new Option(u,u)); });
+      to.selectedIndex = 1;
+    } else {
+      Object.keys(UNITS[cat]).forEach(u => { from.add(new Option(u,u)); to.add(new Option(u,u)); });
+      to.selectedIndex = 1;
+    }
+    calc();
+  }
+  function calc() {
+    const cat = document.getElementById('cat').value;
+    const v = parseFloat(document.getElementById('val').value);
+    const f = document.getElementById('from').value;
+    const t = document.getElementById('to').value;
+    if (isNaN(v)) { document.getElementById('res').textContent = '—'; return; }
+    let r;
+    if (cat === 'temp') {
+      // to celsius
+      let c;
+      if (f === 'Celsius') c = v;
+      else if (f === 'Fahrenheit') c = (v-32)*5/9;
+      else c = v - 273.15;
+      if (t === 'Celsius') r = c;
+      else if (t === 'Fahrenheit') r = c*9/5+32;
+      else r = c + 273.15;
+    } else {
+      r = v * UNITS[cat][f] / UNITS[cat][t];
+    }
+    document.getElementById('res').textContent = `${v} ${f} = ${r.toLocaleString(undefined,{maximumFractionDigits:6})} ${t}`;
+  }
+  buildUnits();
+</script>
+</body>
+</html>

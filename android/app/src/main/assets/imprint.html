@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.imprint">Impressum – Pfandsammler 334</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<meta name="description" data-i18n-attr="content:metaDesc.imprint" content="Impressum und Kontakt von Pfandsammler 334 Tools – Anbieterkennzeichnung und verantwortliche Person." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .legal-page { max-width: 880px; padding-top: 72px; }
+  .legal-title { font-size: clamp(34px, 5vw, 52px); margin: 14px 0 14px; }
+  .legal-lead { font-size: 17px; line-height: 1.75; margin-bottom: 44px; max-width: 720px; }
+
+  .legal-card { padding: 44px; }
+  .legal-section + .legal-section {
+    margin-top: 42px; padding-top: 42px; border-top: 1px solid var(--border);
+  }
+  .legal-section h2 {
+    font-family: var(--font-display); font-size: 21px; line-height: 1.35;
+    letter-spacing: -.02em; margin: 0 0 20px; color: var(--text);
+  }
+  .legal-section p, .legal-section address {
+    font-size: 15.5px; line-height: 1.95; color: var(--text-muted);
+    font-style: normal; margin: 0;
+  }
+  .legal-section address strong { color: var(--text); font-weight: 600; }
+  .legal-section a { color: var(--primary); text-decoration: none; }
+  .legal-section a:hover { text-decoration: underline; }
+
+  .legal-form-head { margin-top: 72px; margin-bottom: 12px; }
+  .legal-form-lead { margin-bottom: 28px; }
+  .legal-form-card { padding: 36px; }
+  .legal-form-card .contact-form { gap: 18px; }
+  .legal-form-card .form-hint { margin-top: 20px; line-height: 1.75; }
+
+  @media (max-width: 640px) {
+    .legal-page { padding-top: 48px; }
+    .legal-card { padding: 26px; }
+    .legal-section + .legal-section { margin-top: 32px; padding-top: 32px; }
+    .legal-form-head { margin-top: 52px; }
+    .legal-form-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links">
+      <a href="/" data-i18n="nav.home">Home</a>
+      <a href="/tools.html" data-i18n="nav.tools">Tools</a>
+      <a href="/about.html" data-i18n="nav.about">Über mich</a>
+    </div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+      <button class="btn btn-ghost btn-sm mobile-toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<section class="container section legal-page">
+  <div class="eyebrow" data-i18n="imprint.eyebrow">RECHTLICHES / ANBIETERKENNZEICHNUNG</div>
+  <h1 class="section-title legal-title" id="impressum" data-i18n="imprint.title">Impressum</h1>
+  <p class="section-sub legal-lead" data-i18n="imprint.lead">Verantwortlich für dieses Angebot und die hier bereitgestellten Tools ist:</p>
+
+  <div class="card legal-card">
+    <section class="legal-section">
+      <h2 data-i18n="imprint.provider">Angaben gemäß § 5 DDG</h2>
+      <address>
+        <strong data-i18n="imprint.name">Daniel Heißenreder / Pfandsammler 334</strong><br/>
+        <span data-i18n="imprint.company">Kein Impressum GmbH</span><br/>
+        <span data-i18n="imprint.street">Helene-Lange-Straße 47</span><br/>
+        <span data-i18n="imprint.city">D-23558 Lübeck</span><br/>
+        <span data-i18n="imprint.country">Deutschland</span>
+      </address>
+    </section>
+
+    <section class="legal-section">
+      <h2 data-i18n="imprint.contact">Kontakt</h2>
+      <p><span data-i18n="imprint.emailLabel">E-Mail</span>: <a href="mailto:support@pfandsammler334.de">support@pfandsammler334.de</a></p>
+    </section>
+
+    <section class="legal-section">
+      <h2 data-i18n="imprint.responsible">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+      <p>
+        <strong data-i18n="imprint.responsibleName">Daniel Heißenreder</strong><br/>
+        <span data-i18n="imprint.responsibleAddress">Helene-Lange-Straße 47, D-23558 Lübeck</span>
+      </p>
+    </section>
+
+    <section class="legal-section">
+      <h2 data-i18n="imprint.liabilityTitle">Haftung für Inhalte</h2>
+      <p data-i18n="imprint.liability">Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Ich bin jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Verpflichtungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Bei Bekanntwerden von Rechtsverletzungen entferne ich diese Inhalte umgehend.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2 data-i18n="imprint.linksTitle">Haftung für Links</h2>
+      <p data-i18n="imprint.links">Dieses Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße geprüft; rechtswidrige Inhalte waren nicht erkennbar. Bei Bekanntwerden von Rechtsverletzungen entferne ich solche Links umgehend.</p>
+    </section>
+
+    <section class="legal-section">
+      <h2 data-i18n="imprint.copyrightTitle">Urheberrecht</h2>
+      <p data-i18n="imprint.copyright">Die Inhalte und Gestaltung dieser Website sind urheberrechtlich geschützt. Eine Verwendung ohne Zustimmung ist nur im Rahmen der gesetzlichen Schranken des Urheberrechts zulässig.</p>
+    </section>
+  </div>
+
+  <h2 class="section-title legal-form-head" id="kontakt" data-i18n="imprint.formTitle">Kontaktformular</h2>
+  <p class="section-sub legal-form-lead" data-i18n="imprint.formLead">Schreib mir eine Nachricht – ich antworte so schnell wie möglich.</p>
+  <div class="card legal-form-card">
+    <form id="contactForm" class="contact-form" action="/api/contact.php" method="POST" novalidate>
+      <input class="form-field honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Website" />
+      <input class="form-field" type="text" name="name" data-i18n="imprint.namePlaceholder" placeholder="Dein Name" autocomplete="name" required maxlength="120" />
+      <input class="form-field" type="email" name="email" data-i18n="imprint.emailPlaceholder" placeholder="Deine E-Mail-Adresse" autocomplete="email" required maxlength="200" />
+      <input class="form-field" type="text" name="subject" data-i18n="imprint.subjectPlaceholder" placeholder="Betreff (optional)" maxlength="200" />
+      <textarea class="form-field" name="message" data-i18n="imprint.messagePlaceholder" placeholder="Deine Nachricht …" required rows="6" maxlength="10000"></textarea>
+      <div><button class="btn" type="submit" id="contactSubmit" data-i18n="imprint.submit">Nachricht senden</button></div>
+    </form>
+    <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+    <p class="form-hint" data-i18n-html="imprint.hint">Deine Angaben werden nur verarbeitet, um deine Anfrage zu beantworten. Details findest du in der <a href="/privacy.html">Datenschutzerklärung</a>. Alternativ kannst du mir auch direkt an <a href="mailto:support@pfandsammler334.de">support@pfandsammler334.de</a> schreiben.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">© 2026 Pfandsammler 334</span>
+      <span><a href="/feedback.html" data-i18n="nav.feedback">Feedback & Bugs</a> · <a href="/imprint.html" data-i18n="nav.imprint">Impressum</a> · <a href="/privacy.html" data-i18n="nav.privacy">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  (function () {
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const btn = document.getElementById('contactSubmit');
+    if (!form || !status || !btn) return;
+
+    const tr = (key, fallback) => (window.i18n && window.i18n.t) ? window.i18n.t(key, fallback) : fallback;
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      status.textContent = tr('imprint.statusSending', 'Nachricht wird gesendet …');
+      status.className = 'form-status';
+      btn.disabled = true;
+      btn.textContent = tr('imprint.sending', 'Senden …');
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        let result = {};
+        try { result = await res.json(); } catch (err) { /* Antwort war kein JSON */ }
+
+        if (!res.ok || !result.ok) {
+          status.textContent = result.errors
+            ? Object.values(result.errors).join(' ')
+            : (result.error || tr('imprint.statusError', 'Der Versand hat leider nicht funktioniert.'));
+          status.className = 'form-status err';
+        } else {
+          status.textContent = result.message || tr('imprint.statusSuccess', 'Danke! Deine Nachricht wurde gesendet.');
+          status.className = 'form-status ok';
+          form.reset();
+        }
+      } catch (err) {
+        status.textContent = tr('imprint.statusNetwork', 'Keine Verbindung zum Server.');
+        status.className = 'form-status err';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = tr('imprint.submit', 'Nachricht senden');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

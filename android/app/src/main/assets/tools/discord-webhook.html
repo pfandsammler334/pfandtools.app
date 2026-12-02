@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="pageTitles.webhook">Webhook-Tester – PS334 Tools</title>
+<link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11" />
+<style>
+  .tool-wrap { max-width: 800px; margin: 0 auto; }
+  input, textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-elev); color:var(--text); font-family:inherit; margin-bottom:8px; }
+  textarea { min-height:120px; font-family:'JetBrains Mono',monospace; font-size:13px; }
+  .out { background:var(--bg-elev); padding:14px; border-radius:10px; font-family:'JetBrains Mono',monospace; font-size:12px; margin-top:12px; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img class="brand-mark" src="/img/logo.svg" alt="" /> Pfandsammler 334</a>
+    <div class="nav-links"><a href="/">Home</a><a href="/tools.html">Tools</a></div>
+    <div class="nav-actions">
+      <button class="toggle-btn lang-toggle" onclick="cycleLang()">DE</button>
+      <button class="btn btn-ghost btn-sm theme-toggle" onclick="toggleTheme()">☀</button>
+    </div>
+  </div>
+</nav>
+<section class="container section">
+  <div class="tool-wrap">
+    <h1 class="section-title" data-i18n="toolPages.webhookTitle">🪝 Webhook-Tester</h1>
+    <p class="section-sub" data-i18n="toolPages.webhookSub">Discord-Webhooks testen und formatierte Nachrichten senden.</p>
+    <div class="card">
+      <input id="url" placeholder="Webhook URL" />
+      <input id="username" placeholder="Username (optional)" />
+      <textarea id="content" data-i18n="toolPages.webhookMessage" placeholder="Nachricht…"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="send()" data-i18n="toolPages.webhookSend">Senden (Browser)</button>
+        <button class="btn btn-secondary" onclick="genCurl()" data-i18n="toolPages.webhookCurl">cURL generieren</button>
+      </div>
+      <div class="out" id="out">—</div>
+    </div>
+    <p class="text-muted" style="font-size:12px;margin-top:8px" data-i18n="toolPages.webhookHint">Hinweis: Browser-Requests können durch CORS blockiert werden. Nutze dann den generierten cURL-Befehl.</p>
+  </div>
+</section>
+<script src="/js/app.js?v=7"></script>
+<script src="/js/i18n.js?v=6"></script>
+<script>
+  function payload() {
+    const p = { content: document.getElementById('content').value };
+    const u = document.getElementById('username').value.trim();
+    if (u) p.username = u;
+    return p;
+  }
+  async function send() {
+    const url = document.getElementById('url').value.trim();
+    const out = document.getElementById('out');
+    out.textContent = tr('toolPages.webhookSending', 'Sende…');
+    try {
+      const res = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload()) });
+      out.textContent = `Status: ${res.status} ${res.statusText}`;
+    } catch (e) {
+      out.textContent = tr('toolPages.webhookError', 'Fehler (CORS?): ') + e.message;
+    }
+  }
+  function genCurl() {
+    const url = document.getElementById('url').value.trim();
+    const body = JSON.stringify(payload());
+    const cmd = `curl -X POST "${url}" -H "Content-Type: application/json" -d '${body.replace(/'/g,"'\\''")}'`;
+    document.getElementById('out').textContent = cmd;
+  }
+</script>
+</body>
+</html>
