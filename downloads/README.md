@@ -18,17 +18,19 @@ Außerhalb des Play Stores installiert Android die APK ggf. erst, nachdem
 
 ## Linux (x64 und arm64)
 
-| [PS334-Tools-1.0.0-amd64.deb](./PS334-Tools-1.0.0-amd64.deb) | Git LFS in main · [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-amd64.deb) |
-| [PS334-Tools-1.0.0-arm64.deb](./PS334-Tools-1.0.0-arm64.deb) | Git LFS in main · [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-arm64.deb) |
-| [PS334-Tools-1.0.0-linux-x64.tar.gz](./PS334-Tools-1.0.0-linux-x64.tar.gz) | Git LFS in main · [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-x64.tar.gz) |
-| [PS334-Tools-1.0.0-linux-arm64.tar.gz](./PS334-Tools-1.0.0-linux-arm64.tar.gz) | Git LFS in main · [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-arm64.tar.gz) |
+| Paket | main (Git LFS) | Release |
+| --- | --- | --- |
+| `PS334-Tools-1.0.0-amd64.deb` | [Git LFS](./PS334-Tools-1.0.0-amd64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-amd64.deb) |
+| `PS334-Tools-1.0.0-arm64.deb` | [Git LFS](./PS334-Tools-1.0.0-arm64.deb) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-arm64.deb) |
+| `PS334-Tools-1.0.0-linux-x64.tar.gz` | [Git LFS](./PS334-Tools-1.0.0-linux-x64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-x64.tar.gz) |
+| `PS334-Tools-1.0.0-linux-arm64.tar.gz` | [Git LFS](./PS334-Tools-1.0.0-linux-arm64.tar.gz) | [Release](https://github.com/pfandsammler334/pfandtools.app/releases/download/v1.0.0/PS334-Tools-1.0.0-linux-arm64.tar.gz) |
 
 Die Linux-Pakete liegen sowohl in diesem Ordner als LFS-Dateien als auch im
 [GitHub Release](https://github.com/pfandsammler334/pfandtools.app/releases/tag/v1.0.0).
 
 ## SHA256
 
-The same checksums are provided in [SHA256SUMS.txt](./SHA256SUMS.txt).
+Die Prüfsummen stehen zusätzlich in [SHA256SUMS.txt](./SHA256SUMS.txt).
 
 ```
 1bb0843b7ccbade5edc1eade84534c433280f0acfa7e5a850ab2a4aef804e2f3  PS334-Tools-1.0.0-Windows-Setup.exe
