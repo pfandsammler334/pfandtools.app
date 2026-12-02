@@ -120,7 +120,8 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: PS334 Tools ${{ needs.verify.outputs.version }}
-          generate_release_notes: true
+          body_path: downloads/README.md
+          generate_release_notes: false
           draft: false
           prerelease: false
           fail_on_unmatched_files: true

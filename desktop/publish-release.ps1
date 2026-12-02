@@ -18,6 +18,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $root = Split-Path $PSScriptRoot -Parent
 $releaseDir = Join-Path $root 'release-upload'
+$releaseReadme = Join-Path $releaseDir 'README.md'
 $version = (Get-Content (Join-Path $PSScriptRoot 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 if (-not $version) { throw 'Version konnte nicht aus desktop\package.json gelesen werden.' }
 $tag = "v$version"
@@ -39,6 +40,7 @@ if ($LASTEXITCODE -ne 0) {
 if (-not (Test-Path $releaseDir)) {
   throw "Fehlt: $releaseDir. Zuerst desktop\build-github-upload.ps1 ausfuehren."
 }
+if (-not (Test-Path $releaseReadme)) { throw "Fehlt: $releaseReadme" }
 
 $assets = Get-ChildItem $releaseDir -File |
   Where-Object { $_.Name -ne 'README.md' } |
@@ -55,6 +57,8 @@ if ($LASTEXITCODE -eq 0) {
   Write-Host "Release $tag existiert bereits - Dateien werden ersetzt ..." -ForegroundColor Yellow
   & $gh release upload $tag @assets --repo $Repo --clobber
   if ($LASTEXITCODE -ne 0) { throw 'Upload fehlgeschlagen.' }
+  & $gh release edit $tag --repo $Repo --title "PS334 Tools $version" --notes-file $releaseReadme
+  if ($LASTEXITCODE -ne 0) { throw 'Release-Notizen konnten nicht aktualisiert werden.' }
 } else {
   Write-Host "Erstelle Release $tag ..." -ForegroundColor Yellow
   $releaseArgs = @(
@@ -62,7 +66,7 @@ if ($LASTEXITCODE -eq 0) {
   ) + $assets + @(
     '--repo', $Repo,
     '--title', "PS334 Tools $version",
-    '--notes', "PS334 Tools $version - Installationsdateien fuer Windows und Linux.",
+    '--notes-file', $releaseReadme,
     '--latest'
   )
   if ($Draft) { $releaseArgs += '--draft' }
