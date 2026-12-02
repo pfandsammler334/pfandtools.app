@@ -43,7 +43,7 @@ function Copy-Required {
 
 Write-Host '== GitHub-Ordner bauen ==' -ForegroundColor Cyan
 Write-Host "Version:             $version"
-Write-Host "Repository-Dateien:  $OutDir (optional)"
+Write-Host "Repository-Paket:   $OutDir (Quelle + Apps + LFS-Downloads)"
 Write-Host "Release-Dateien:     $ReleaseDir"
 
 # ---------------------------------------------------------------------------
