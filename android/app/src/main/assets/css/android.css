@@ -1,0 +1,121 @@
+/* Android WebView refinements; the public website styles stay unchanged. */
+
+html.ps334-android-app {
+  scroll-padding-top: 20px;
+}
+
+@media (max-width: 780px) {
+  html.ps334-android-app .hero-lab-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 34px;
+    padding-bottom: 22px;
+  }
+
+  html.ps334-android-app .hero-copy {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  html.ps334-android-app .hero-copy .eyebrow {
+    justify-content: center;
+  }
+
+  html.ps334-android-app .hero-title {
+    width: 100%;
+    margin: 16px auto 12px;
+    font-size: clamp(38px, 11vw, 56px);
+    line-height: 1.04;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  html.ps334-android-app .hero-sub {
+    max-width: 34rem;
+    margin: 0 auto;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  html.ps334-android-app .hero-actions {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  html.ps334-android-app .hero-actions .btn {
+    min-height: 48px;
+    flex: 1 1 145px;
+    justify-content: center;
+  }
+
+  html.ps334-android-app .hero-stats {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 0;
+    margin-top: 24px;
+  }
+
+  html.ps334-android-app .hero-stats .stat {
+    flex: 1 1 40%;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    text-align: center;
+  }
+
+  html.ps334-android-app .hero-visual {
+    display: none;
+  }
+
+  html.ps334-android-app .section-head {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  html.ps334-android-app .section-head > div {
+    width: 100%;
+  }
+
+  html.ps334-android-app .section-head .eyebrow {
+    justify-content: center;
+  }
+
+  html.ps334-android-app .section-head .section-title,
+  html.ps334-android-app .section-lead {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  html.ps334-android-app main > .container.section > .eyebrow {
+    text-align: center;
+  }
+
+  html.ps334-android-app main > .container.section > .section-title,
+  html.ps334-android-app main > .container.section > .section-sub {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  html.ps334-android-app .form-field,
+  html.ps334-android-app button,
+  html.ps334-android-app select {
+    min-height: 44px;
+  }
+
+  html.ps334-android-app .container {
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
+}

@@ -265,6 +265,8 @@ Hinweis.
 
 Die Android-App bündelt die Website-Tools lokal; sie laufen nach der Installation
 offline. Für Feedback/Kontakt, Discord-Webhooks und externe Links wird Internet benötigt.
+Die Android-Ansicht zentriert die oberen Überschriften und optimiert Touch-Flächen,
+ohne die öffentliche Website zu verändern.
 
 Voraussetzungen: JDK 17, Android SDK Platform 35, Build Tools 35.0.0 und Gradle
 8.9.
@@ -272,6 +274,9 @@ Voraussetzungen: JDK 17, Android SDK Platform 35, Build Tools 35.0.0 und Gradle
 ```powershell
 # Website-Assets synchronisieren und APK bauen
 powershell -ExecutionPolicy Bypass -File .\build-android.ps1
+
+# Gleiche App-Version aktualisieren: Android-Buildnummer erhöhen
+powershell -ExecutionPolicy Bypass -File .\build-android.ps1 -AndroidVersionCode 10002
 
 # Windows/Android-Downloads + README/Pruefsummen in main aktualisieren
 powershell -ExecutionPolicy Bypass -File .\upload-android-apk.ps1

@@ -43,7 +43,6 @@ if (-not (Test-Path $releaseDir)) {
 if (-not (Test-Path $releaseReadme)) { throw "Fehlt: $releaseReadme" }
 
 $assets = Get-ChildItem $releaseDir -File |
-  Where-Object { $_.Name -ne 'README.md' } |
   Sort-Object Name |
   ForEach-Object { $_.FullName }
 if (-not $assets) { throw "Keine Installationsdateien in $releaseDir gefunden." }
