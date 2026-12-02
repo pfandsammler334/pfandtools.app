@@ -273,14 +273,16 @@ Voraussetzungen: JDK 17, Android SDK Platform 35, Build Tools 35.0.0 und Gradle
 # Website-Assets synchronisieren und APK bauen
 powershell -ExecutionPolicy Bypass -File .\build-android.ps1
 
-# Nur APK + Installations-README ins bestehende GitHub-Repository laden
+# Windows/Android-Downloads + README/Pruefsummen in main aktualisieren
 powershell -ExecutionPolicy Bypass -File .\upload-android-apk.ps1
 ```
 
 Die APK wird in `android\app\build\outputs\apk\debug\app-debug.apk` gebaut und
-unter `downloads\` im Repository veröffentlicht. Der Android-Quellcode wird
-dabei nicht hochgeladen. Die APK ist mit dem lokalen Android-Debug-Schlüssel
-signiert.
+zusammen mit dem Windows-Installer in `downloads\` veröffentlicht. Das Skript
+aktualisiert außerdem das Root-`installer.exe`, die Download-README und
+SHA256-Prüfsummen. Der Quellcode wird mit `build-github-upload.ps1` vorbereitet;
+Linux-Pakete kommen dabei via Git LFS in `main` und zusätzlich in Releases.
+Die APK ist mit dem lokalen Android-Debug-Schlüssel signiert.
 
 ### Updates über GitHub
 

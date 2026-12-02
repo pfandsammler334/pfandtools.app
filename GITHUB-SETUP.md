@@ -210,6 +210,6 @@ Vergleiche den ausgegebenen Wert mit dem Eintrag in `README.md`.
 | Update wird nicht angeboten | Tag muss größer als `desktop/package.json` sein, z. B. `v1.0.1` |
 | 403 / Rate Limit | max. 60 Abfragen pro Stunde pro IP; später erneut versuchen |
 | 404 bei der Update-Prüfung | Repository ist privat oder es gibt noch kein Release; Public + Release prüfen |
-| Linux-Datei lässt sich nicht hochladen | Datei ist > 100 MB → als Release-Asset anhängen, nicht ins Repository |
+| Linux-Datei lässt sich nicht hochladen | Git LFS installieren und `git lfs track` prüfen; normale Dateien sind auf 100 MB begrenzt |
 | Installer passt nicht zur Version | `desktop/package.json` erhöhen, Installer neu bauen, gleiches Tag verwenden |
 | GitHub Actions bricht ab | Tag und `desktop/package.json` müssen identisch sein; Actions-Schreibrechte prüfen |

@@ -3,6 +3,7 @@
 *.deb binary
 *.tar.gz binary
 *.AppImage binary
+*.apk binary
 *.png binary
 *.ico binary
 *.zip binary
