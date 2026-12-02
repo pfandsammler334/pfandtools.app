@@ -69,6 +69,14 @@ Die Pakete liegen in **`dist-linux/`** (damit `dist/` nur `installer.exe`
 enthält). AppImage wird unter Linux mit `bash desktop/build-appimage.sh` oder
 über den GitHub-Actions-Workflow gebaut.
 
+## Android-App
+
+Die Android-App enthält die 19 Tools lokal und funktioniert offline. Feedback,
+Discord-Webhooks und externe Links brauchen eine Internetverbindung.
+
+- [Alle Installer und Linux-Downloads](downloads/README.md)
+- [Neueste GitHub-Version](https://github.com/pfandsammler334/pfandtools.app/releases/latest)
+
 ## GitHub & automatische Updates
 
 Das Projekt liegt auf GitHub unter
