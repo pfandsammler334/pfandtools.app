@@ -34,7 +34,7 @@ The debug APK is signed with this Windows account's Android debug key. Rebuilds
 on the same computer can update the installed app; builds on another machine
 may use a different key and require uninstalling the previous build first.
 For another APK with the same `versionName`, increase `versionCode` (or pass
-`-AndroidVersionCode`, e.g. `10002`) so Android can install it as an update.
+`-AndroidVersionCode`, e.g. `10003`) so Android can install it as an update.
 
 ## Local website assets
 

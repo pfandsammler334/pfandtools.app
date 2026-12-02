@@ -20,7 +20,7 @@ $versionParts = [regex]::Match($version, '^(\d+)\.(\d+)\.(\d+)')
 if (-not $versionParts.Success) { throw "Ungueltige Android-Version: $version" }
 $versionCode = ([int]$versionParts.Groups[1].Value * 10000) +
   ([int]$versionParts.Groups[2].Value * 100) +
-  [int]$versionParts.Groups[3].Value + 1
+  [int]$versionParts.Groups[3].Value + 2
 
 $java = Get-Command java -ErrorAction SilentlyContinue
 if (-not $java) {
